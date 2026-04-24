@@ -88,6 +88,56 @@ Run tests with:
 python -m unittest tests/test_framework.py
 ```
 
+## Deployment
+
+### Docker Deployment
+
+1. **Build the Docker image**:
+   ```bash
+   docker build -t dbms-app .
+   ```
+
+2. **Run the container**:
+   ```bash
+   docker run -p 5000:5000 dbms-app
+   ```
+
+3. **Access the app** at `http://localhost:5000`
+
+### Automated Deployment with GitHub Actions
+
+The project includes automated deployment to Docker Hub using GitHub Actions.
+
+1. **Push to GitHub**:
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+2. **Set up GitHub Secrets**:
+   - Go to your GitHub repository Settings > Secrets and variables > Actions
+   - Add `DOCKER_USERNAME` and `DOCKER_PASSWORD` secrets
+
+3. **Automatic Deployment**:
+   - Every push to the `main` branch will automatically build and push the Docker image to Docker Hub
+   - The image will be tagged as `YOUR_DOCKER_USERNAME/dbms-app:latest`
+
+### Manual Docker Hub Push
+
+If you prefer manual deployment:
+
+```bash
+# Build and tag
+docker build -t YOUR_DOCKER_USERNAME/dbms-app:latest .
+
+# Login to Docker Hub
+docker login
+
+# Push to Docker Hub
+docker push YOUR_DOCKER_USERNAME/dbms-app:latest
+```
+
 ## Database
 
 The framework uses SQLite database `resource_allocation.db` created in the project root.
@@ -98,5 +148,6 @@ The framework uses SQLite database `resource_allocation.db` created in the proje
 - pandas
 - numpy
 - sqlalchemy
+- flask
 - matplotlib
 - joblib
