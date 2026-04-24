@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - master
   pull_request:
     branches:
       - main
+      - master
 
 jobs:
   build-and-deploy:
@@ -30,7 +32,7 @@ jobs:
       with:
         context: .
         push: true
-        tags: ${{ secrets.DOCKER_USERNAME }}/dbms-app:latest
+        tags: ${{ secrets.DOCKER_USERNAME }}/house-price-prediction-system:latest
 
     - name: Deploy to server (optional)
       run: |
